@@ -1,0 +1,21 @@
+[project]
+name = "central-de-salas"
+version = "1.0.0"
+description = "Desafio A Ponte: servidor MCP de salas e agente A2A que o consome."
+requires-python = ">=3.10"
+# Sem SDK de provedor de LLM: o agente decide por regra.
+dependencies = [
+    "mcp==2.3.0",
+    "mcp-types==2.3.0",
+    "pydantic==2.14.3",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Os dois processos rodam como scripts (servidor-mcp/ e agente/); nada a empacotar.
+packages = []
